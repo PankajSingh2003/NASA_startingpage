@@ -12,6 +12,7 @@
     <meta name="author" content="Pankaj" />
 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="js/script.js"></script>
     <script
       src="https://kit.fontawesome.com/38705f3c43.js"
       crossorigin="anonymous"
@@ -30,8 +31,6 @@
     ></script>
     <link rel="stylesheet" href="libs/font-awesome/css/font-awesome.min.css" />
     <link rel="stylesheet" href="css/style.css" />
-    <script src="js/script.js"></script>
-  </head>
   <style>
     body,
     html {
@@ -39,7 +38,7 @@
       margin: 0;
       overflow-x: hidden;
 
-      background-color: black;
+      background-color: var(--page);
       
 
       
@@ -70,14 +69,14 @@
       text-decoration: none;
       text-transform: inherit;
       font-size: 1.5rem;
-      color: #fff;
+      color: var(--text);
       font-weight: 900;
       transition: all 0.25s ease;
 }
 
    /* .desktop-nav ul > li:not(:first-child):hover {
       filter: invert();
-      background-color: black;
+      background-color: var(--page);
     }*/
 
   
@@ -96,12 +95,12 @@
         position: absolute;
         left: 0;
         right: 0;
-        background-color: none;
+        background-color: transparent;
         z-index: 1;
 
       }
       .mobile-nav.active {
-        background-color: black;
+        background-color: var(--page);
       }
       .nav-links {
         opacity: 0;
@@ -118,7 +117,7 @@
       }
       .mobile-nav ul li a {
         font-family: Verdana, Geneva, Tahoma, sans-serif;
-        color: #fff;
+        color: var(--text);
         font-size: 1.5rem;
         text-decoration: none;
         text-transform: uppercase;
@@ -136,7 +135,7 @@
     }
 
     .text-container {
-      color: white;
+      color: var(--text);
       width: 40%;
       max-width: 50vw;
       float: right;
@@ -147,7 +146,7 @@
     }
 
     .p-citation {
-      color: rgb(129, 126, 126);
+      color: var(--muted);
       margin-top: 36px;
     }
 
@@ -185,7 +184,7 @@
     .social-icon {
       margin: 10px 20px;
       font-size: 50px;
-      color: white;
+      color: var(--text);
     }
 
     .social-icon:hover {
@@ -197,7 +196,7 @@
     }
 
     .copyright:hover {
-      color: white;
+      color: var(--text);
     }
 
     .footer {
@@ -205,21 +204,6 @@
       padding: 7% 15%;
       background-color: #5c5c5c;
     }
-    #mode_button {
-      padding: 5px 10px;
-      background-color: #ddd;
-      cursor: pointer;
-    }
-    .light-mode {
-      background-color: rgb(48, 125, 197);
-    }
-    #mode_button:hover {
-      background-color: #ccc;
-    }
-    .moon_invert {
-      background-image: url("images/space/moon_light.jpg");
-    }
-
     .hoverable{
   display:inline-block;
   backface-visibility: hidden;
@@ -298,6 +282,8 @@
 
 
   </style>
+  <link rel="stylesheet" href="css/theme.css" />
+  </head>
   <body>
     <nav class="desktop-nav">
       <ul>
@@ -307,25 +293,12 @@
         stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" height="1em" width="1em"
         xmlns="http://www.w3.org/2000/svg"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
       </a></li>
-          <!-- <a
-            id="mode_button"
-            class="mode_button"
-            onclick="light_dark_mode()"
-          >
-            Light Mode
-        </a> -->
         <li id="toggle">
-        <div 
-        class="mode_button theme-switch-container">
-          <label class="theme-slider" for="checkbox">
-              <input type="checkbox" id="checkbox" 
-              
-        onclick="light_dark_mode()"
-        />
-              <div class="round slider"></div>
+          <label class="theme-slider">
+            <input type="checkbox" aria-label="Light mode" />
+            <div class="round slider"></div>
           </label>
-        </div>
-      </li>
+        </li>
     <li id="toggle1">
     <a>
         <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" 
@@ -342,9 +315,13 @@
       </ul>
     </nav>
     <nav class="mobile-nav">
+      <label class="theme-slider">
+        <input type="checkbox" aria-label="Light mode" />
+        <div class="round slider"></div>
+      </label>
       <div id="hamburger-icon">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="11">
-          <g fill="#fff" fill-rule="evenodd">
+          <g fill="currentColor" fill-rule="evenodd">
             <path d="M0 0h24v1H0zM0 5h24v1H0zM0 10h24v1H0z" />
           </g>
         </svg>
@@ -359,7 +336,6 @@
       <div class="bg-title paragraph-text">
         <p
         style="
-          color: rgb(252, 249, 249);
           font-family: Verdana, Geneva, Tahoma, sans-serif;
           font-size: xxx-large;
           font-weight: 1000;">
@@ -367,7 +343,6 @@
       </p>
       <p
         style="
-          color: rgb(245, 244, 244);
           font-family: Verdana, Geneva, Tahoma, sans-serif;
           font-size: xxx-large;
           font-weight: 1000;">
@@ -378,7 +353,7 @@
     </div>
         <div class="bg2 wide-bg">
           <div class="text-container">
-            <h2 style="color: green;">
+            <h2>
               Let's get Started !!
               <br>
               (Best wishes on your new adventure)
@@ -393,22 +368,17 @@
           </div>
         </div>
         <div class="bg3 wide-bg">
-            <p style="color: rgb(252, 249, 249); font-family: 'Courier New', Courier, monospace; font-size: 23px; font-weight: 1000; position: relative; left: 1rem; top: 14rem;">The Parker Solar Probe is the first spacecraft to </p>
-            <p style="color: rgb(252, 249, 249); font-family: 'Courier New', Courier, monospace; font-size: 23px; font-weight: 1000; position: relative; left: 1rem; top: 14.5rem;">fly into the low solar corona. It will assess  </p>
-            <p style="color: rgb(252, 249, 249); font-family: 'Courier New', Courier, monospace; font-size: 23px; font-weight: 1000; position: relative; left: 1rem; top: 15rem;">the structureand dynamics of the Sun's coronal </p>
-            <p style="color: rgb(252, 249, 249); font-family: 'Courier New', Courier, monospace; font-size: 23px; font-weight: 1000; position: relative; left: 1rem; top: 15.5rem;">plasma and magnetic field, the energy flow that </p>
-            <p style="color: rgb(252, 249, 249); font-family: 'Courier New', Courier, monospace; font-size: 23px; font-weight: 1000; position: relative; left: 1rem; top: 16rem;">heats the solar corona and impels the solar wind, </p>
-            <p style="color: rgb(252, 249, 249); font-family: 'Courier New', Courier, monospace; font-size: 23px; font-weight: 1000; position: relative; left: 1rem; top: 16.5rem;">and the mechanisms that accelerate energetic</p>
-            <p style="color: rgb(252, 249, 249); font-family: 'Courier New', Courier, monospace; font-size: 23px; font-weight: 1000; position: relative; left: 1rem; top: 17rem;"> particles. </p>
-            <p style="color: rgb(129, 126, 126); font-family: 'Courier New', Courier, monospace; font-size: 23px; font-weight: 1000; position: relative; left: 1rem; top: 23.5rem;">"That's one small step for man, one giant leap for mankind."</p>
-            <p style="color: rgb(129, 126, 126); font-family: 'Courier New', Courier, monospace; font-size: 23px; font-weight: 1000; position: relative; left: 33rem; top: 24rem;">- Neil Armstrong</p>
+          <div class="text-container">
+            <p>The Parker Solar Probe is the first spacecraft to fly into the low solar corona. It will assess the structure and dynamics of the Sun's coronal plasma and magnetic field, the energy flow that heats the solar corona and impels the solar wind, and the mechanisms that accelerate energetic particles.</p>
+            <p class="p-citation">"That's one small step for man, one giant leap for mankind."<br>- Neil Armstrong</p>
+          </div>
         </div>
         <div class="bg1 wide-bg" id ="launch">
             <br>
             <br>
             <br>
           <a href="https://thriving-eclair-cb7264.netlify.app/">
-            <button class="btn" style="top: 11rem !important; position: relative;" >Let's start</button></a>
+            <button class="btn">Let's start</button></a>
         </div>
           <div class="bg4">
               <!-- <a href="#" style="position: relative; left: -34rem;"><button class="btn1">Our Team</button></a> -->
@@ -433,7 +403,7 @@
                   <a href="https://www.instagram.com/__vishwajeet_/" class="button">Connect</a>
                 </div>
               </div>
-              <div  class="disclaimer" style="color: whitesmoke; font-family: 'Courier New', Courier, monospace; font-size: 20px;  font-weight: 1000; text-align: right; justify-content: right;"> - ( Switch to a pc for better experience )⠀⠀</div>
+              <div  class="disclaimer" style="font-family: 'Courier New', Courier, monospace; font-size: 20px;  font-weight: 1000; text-align: right; justify-content: right;"> - ( Switch to a pc for better experience )⠀⠀</div>
           </div>
           <footer>
             <div class="footerQuote">
